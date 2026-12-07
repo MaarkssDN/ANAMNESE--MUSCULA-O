@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anamnese de Musculação — Passo a passo</title>
+<meta name="description" content="Anamnese de musculação em formulário passo a passo. Preencha em poucos minutos e envie para o profissional.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--red:#e11d48;--red-d:#be123c;--bg:#f6f7f9;--card:#fff;--green:#059669;--amber:#d97706}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.top{background:linear-gradient(135deg,#0f172a,#7f1d1d 110%);color:#fff;border-radius:20px;padding:22px 22px 18px}
+.top h1{margin:4px 0 6px;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.top p{margin:0;opacity:.92;font-size:14px;max-width:560px}
+.badge{display:inline-block;background:var(--red);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.progress{position:sticky;top:0;z-index:20;background:rgba(246,247,249,.96);backdrop-filter:blur(8px);padding:12px 2px 10px;margin:14px 0 0}
+.progress-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#334155;margin-bottom:8px}
+.progress-meta span:last-child{color:var(--red)}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#e11d48,#f59e0b);border-radius:999px;transition:width .35s}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dots button{border:1px solid var(--line);background:#fff;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:800;cursor:pointer;color:#64748b;padding:0}
+.dots button.done{background:#dcfce7;border-color:#86efac;color:#166534}
+.dots button.now{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin-top:14px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+.step{display:none}.step.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.card h2{margin:6px 0 6px;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.card h2 small{display:block;font-size:15px;color:var(--muted);font-weight:500;margin-top:6px;line-height:1.45}
+.lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;color:#334155}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(225,29,72,.13)}
+textarea{min-height:88px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);font-weight:400;margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}.card{padding:20px 16px}.top h1{font-size:23px}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;line-height:1.35}
+.opt span b{font-size:18px}
+.opt input:checked+span{border-color:var(--red);background:#fff1f2;box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+.opt input:checked+span::after{content:"✓";margin-left:auto;color:var(--red);font-weight:900}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative}.pill input{position:absolute;opacity:0}
+.pill span{display:inline-block;padding:11px 15px;border:1.5px solid #cbd5e1;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;background:#fff}
+.pill input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;margin-top:8px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--red);flex-shrink:0;margin-top:1px}
+.muscle{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;background:#fff}
+.muscle.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.muscle h3{margin:0;font-size:16px}
+.muscle h3 small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.tag{background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.tag.green{background:#dcfce7;color:#166534}
+.mini{display:grid;grid-template-columns:1.6fr .7fr .7fr .6fr;gap:8px;margin-top:12px}
+.mini label{margin:0 0 4px;font-size:11px}
+.mini input{padding:10px;font-size:14px}
+@media(max-width:600px){.mini{grid-template-columns:1fr 1fr}}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;border:0;border-radius:999px;padding:15px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.btn-back{background:#fff;border:1.5px solid var(--line);color:var(--ink);flex:.6}
+.btn-next{background:var(--red);color:#fff}
+.btn-next:hover{background:var(--red-d)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.center{text-align:center}
+.big-emoji{font-size:44px}
+.imc{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center;margin-top:14px}
+.imc b{font-size:26px;color:var(--green)}
+.callout{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px;font-size:14px}
+.callout.blue{background:#eff6ff;border-color:#bfdbfe}
+.callout.green{background:#f0fdf4;border-color:#bbf7d0}
+.callout b{color:#7c2d12}.callout.blue b{color:#1e40af}.callout.green b{color:#166534}
+.range-row{display:flex;align-items:center;gap:12px}
+input[type=range]{accent-color:var(--red);padding:0}
+.pse-val{font-size:22px;font-weight:900;min-width:44px;text-align:center;background:#fff1f2;border-radius:12px;padding:6px}
+.summary{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;font-size:14px}
+.summary h4{margin:0 0 6px;font-size:14px;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.summary p{margin:3px 0;color:#334155;white-space:pre-wrap}
+.empty{color:var(--muted)}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+.linkbox{word-break:break-all;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px;font-size:12px}
+.hidden{display:none!important}
+#viewer .card{margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top}
+th{background:#0f172a;color:#fff}
+@media print{.progress,.nav,.top-actions{display:none!important}body{background:#fff}.step{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <div class="top">
+    <span class="badge">Anamnese • Musculação</span>
+    <h1>Vamos montar seu treino do jeito certo?</h1>
+    <p>Responda passo a passo — uma tela por vez, sem pressa. Leva uns 5 minutos. Suas respostas são salvas automaticamente neste aparelho.</p>
+    <div style="margin-top:12px;font-size:13px;opacity:.9">⏱️ ~5 min &nbsp;•&nbsp; 🔒 Só você e seu profissional veem &nbsp;•&nbsp; 💾 Salvo automaticamente</div>
+  </div>
+
+  <div class="progress" id="progressBar">
+    <div class="progress-meta"><span id="stepLabel">Passo 1 de 13</span><span id="pctLabel">0% completo</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <form id="form" novalidate>
+
+  <!-- 0 INICIO -->
+  <div class="step active" data-title="Começo">
+    <div class="card center">
+      <div class="big-emoji">🏋️</div>
+      <h2>Comece por você</h2>
+      <p class="lead">Primeiro, seus dados. Depois seus objetivos, sua saúde e — o mais importante — seu último treino completo.</p>
+      <div class="callout" style="text-align:left"><b>Como funciona:</b><br>1. Uma pergunta por tela, com botões grandes para tocar.<br>2. Você pode voltar quando quiser.<br>3. No final, você gera um <b>link para o profissional ver tudo</b> — sem criar conta e sem pagar nada.</div>
+      <div style="margin-top:16px;text-align:left">
+        <label>Data da avaliação</label>
+        <input type="date" name="data_avaliacao" id="dataAvaliacao">
+      </div>
+      <div class="nav"><button type="button" class="btn btn-next" onclick="go(1)">Começar →</button></div>
+      <button type="button" class="btn btn-ghost" style="margin-top:10px;width:100%" onclick="showPanel()">📋 Ver anamneses salvas neste aparelho</button>
+      <div id="panelList" style="text-align:left;margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- 1 DADOS -->
+  <div class="step" data-title="Você">
+    <div class="card">
+      <div class="kicker">Passo 1 • Sobre você</div>
+      <h2>Quem é você?<small>Para o profissional te identificar e te contatar em caso de emergência.</small></h2>
+      <label>Nome completo *</label><input name="nome" required placeholder="Ex: Marcelo Silva">
+      <div class="grid2">
+        <div><label>Data de nascimento</label><input type="date" name="nascimento"></div>
+        <div><label>Idade</label><input type="number" name="idade" min="10" max="100" placeholder="35"></div>
+        <div><label>Telefone / WhatsApp *</label><input type="tel" name="telefone" placeholder="(16) 99999-9999"></div>
+        <div><label>E-mail</label><input type="email" name="email" placeholder="seu@email.com"></div>
+        <div><label>Sexo</label><select name="sexo"><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro / Prefiro não informar</option></select></div>
+        <div><label>Profissão / rotina</label><input name="profissao" placeholder="Ex: trabalha sentado 8h/dia"></div>
+      </div>
+      <label>Contato de emergência *</label><input name="emergencia" placeholder="Nome e telefone de alguém próximo">
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(0)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(2)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 2 OBJETIVOS -->
+  <div class="step" data-title="Objetivo">
+    <div class="card">
+      <div class="kicker">Passo 2 • Objetivo</div>
+      <h2>O que você quer alcançar?<small>Toque em todos que valem para você.</small></h2>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="objetivo" value="Hipertrofia"><span>💪 <span>Hipertrofia<small>Ganhar massa muscular</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Emagrecimento"><span>🔥 <span>Emagrecimento<small>Perder gordura</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Força"><span>🏋️ <span>Força<small>Ficar mais forte</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Definição"><span>✨ <span>Definição<small>Músculo mais aparente</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Saúde"><span>❤️ <span>Saúde<small>Qualidade de vida</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Condicionamento"><span>⚡ <span>Condicionamento<small>Mais fôlego e energia</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Postura"><span>🧍 <span>Postura<small>Corrigir postura</small></span></span></label>
+        <label class="opt"><input type="checkbox" name="objetivo" value="Reabilitação"><span>🩹 <span>Reabilitação<small>Voltar após lesão</small></span></span></label>
+      </div>
+      <label>Seu objetivo principal, em uma frase</label><input name="objetivo_principal" placeholder="Ex: Ganhar 5 kg de massa magra em 6 meses">
+      <label>Em quanto tempo quer chegar lá?</label>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="prazo" value="1-3 meses"><span>1–3 meses</span></label>
+        <label class="pill"><input type="radio" name="prazo" value="3-6 meses"><span>3–6 meses</span></label>
+        <label class="pill"><input type="radio" name="prazo" value="6-12 meses"><span>6–12 meses</span></label>
+        <label class="pill"><input type="radio" name="prazo" value="Sem prazo"><span>Sem prazo</span></label>
+      </div>
+      <label>O que já tentou antes?</label><textarea name="tentativas" placeholder="Ex: Treinei 1 ano em 2022, ganhei força, mas parei por falta de tempo..."></textarea>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(1)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(3)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 3 PAR-Q -->
+  <div class="step" data-title="Saúde">
+    <div class="card">
+      <div class="kicker">Passo 3 • Saúde — PAR-Q</div>
+      <h2>Alguma dessas é verdade para você?<small>Marque SIM se for o caso. Se marcar alguma, o ideal é ter liberação médica antes de treinar pesado.</small></h2>
+      <label class="check"><input type="checkbox" name="parq" value="Problema cardíaco com recomendação médica"> Médico já disse que tenho problema cardíaco e só devo treinar com recomendação médica</label>
+      <label class="check"><input type="checkbox" name="parq" value="Dor no peito no exercício"> Sinto dor no peito quando faço atividade física</label>
+      <label class="check"><input type="checkbox" name="parq" value="Dor no peito no último mês"> Senti dor no peito no último mês, sem estar treinando</label>
+      <label class="check"><input type="checkbox" name="parq" value="Tontura / desmaio"> Perco o equilíbrio por tontura ou já desmaiei</label>
+      <label class="check"><input type="checkbox" name="parq" value="Problema ósseo/articular"> Tenho problema ósseo ou articular que pode piorar com exercício</label>
+      <label class="check"><input type="checkbox" name="parq" value="Remédio pressão/coração"> Tomo remédio para pressão ou coração</label>
+      <label class="check"><input type="checkbox" name="parq" value="Outro motivo"> Tenho outro motivo para não fazer atividade física</label>
+      <div class="callout blue" style="margin-top:14px"><b>Nenhuma marcada?</b> Ótimo — pode seguir. Se marcou alguma, não é proibição: é só um sinal para conversar com o médico / profissional antes.</div>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(2)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(4)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 4 DOENÇAS / DOR -->
+  <div class="step" data-title="Doenças e dor">
+    <div class="card">
+      <div class="kicker">Passo 4 • Saúde — detalhes</div>
+      <h2>Doenças, remédios e dor<small>Isso define o que pode e o que não pode entrar no seu treino.</small></h2>
+      <label>Você tem alguma dessas condições?</label>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="doenca" value="Hipertensão"><span>🩺 <span>Hipertensão</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Diabetes"><span>💉 <span>Diabetes</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Colesterol alto"><span>🧪 <span>Colesterol alto</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Doença cardíaca"><span>❤️ <span>Doença cardíaca</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Asma / bronquite"><span>🌬️ <span>Asma / bronquite</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Hérnia / lombalgia"><span>🦴 <span>Hérnia / lombalgia</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Artrose / artrite"><span>🦵 <span>Artrose / artrite</span></span></label>
+        <label class="opt"><input type="checkbox" name="doenca" value="Ansiedade / depressão"><span>🧠 <span>Ansiedade / depressão</span></span></label>
+      </div>
+      <label>Medicamentos em uso</label><textarea name="medicamentos" placeholder="Ex: Losartana 50mg 1x/dia — ou 'nenhum'"></textarea>
+      <label>Lesões ou cirurgias anteriores</label><textarea name="lesoes" placeholder="Ex: Menisco joelho direito em 2021; dor no ombro direito desde 2023"></textarea>
+      <label>Você sente dor hoje?</label>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="dor_atual" value="Não"><span>Não</span></label>
+        <label class="pill"><input type="radio" name="dor_atual" value="Leve"><span>Leve</span></label>
+        <label class="pill"><input type="radio" name="dor_atual" value="Moderada"><span>Moderada</span></label>
+        <label class="pill"><input type="radio" name="dor_atual" value="Forte"><span>Forte</span></label>
+      </div>
+      <div class="grid2">
+        <div><label>Onde dói?</label><input name="dor_local" placeholder="Ex: lombar, joelho direito"></div>
+        <div><label>Intensidade (0 a 10)</label><input type="number" name="dor_intensidade" min="0" max="10" placeholder="0 = sem dor"></div>
+      </div>
+      <label>O que piora / melhora? O que evitar?</label><textarea name="dor_detalhe" placeholder="Ex: Piora ao agachar fundo. Evitar leg press pesado."></textarea>
+      <label>O médico liberou musculação?</label>
+      <select name="liberacao_medica"><option value="">Selecione</option><option>Sim, sem restrições</option><option>Sim, com restrições</option><option>Não / ainda não avaliado</option><option>Não sei</option></select>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(3)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(5)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 5 HÁBITOS -->
+  <div class="step" data-title="Hábitos">
+    <div class="card">
+      <div class="kicker">Passo 5 • Rotina</div>
+      <h2>Como é seu dia a dia?<small>Sono e alimentação mudam o resultado tanto quanto o treino.</small></h2>
+      <div class="grid2">
+        <div><label>Horas de sono</label><select name="sono_horas"><option value="">Selecione</option><option>Menos de 5h</option><option>5–6h</option><option>6–7h</option><option>7–8h</option><option>Mais de 8h</option></select></div>
+        <div><label>Qualidade do sono</label><select name="sono_qualidade"><option>Boa</option><option>Regular</option><option>Ruim</option><option>Insônia frequente</option></select></div>
+        <div><label>Água por dia</label><select name="agua"><option value="">Selecione</option><option>Menos de 1L</option><option>1–2L</option><option>2–3L</option><option>Mais de 3L</option></select></div>
+        <div><label>Refeições por dia</label><input type="number" name="refeicoes" min="1" max="8" placeholder="4"></div>
+        <div><label>Fuma?</label><select name="fumo"><option>Não</option><option>Sim</option><option>Ex-fumante</option></select></div>
+        <div><label>Álcool?</label><select name="alcool"><option>Não bebo</option><option>Raramente</option><option>1–2x por semana</option><option>3x ou mais por semana</option></select></div>
+      </div>
+      <label>Nível de estresse (0 a 10)</label>
+      <div class="range-row"><input type="range" name="estresse" min="0" max="10" value="5" oninput="this.nextElementSibling.textContent=this.value"><span class="pse-val">5</span></div>
+      <label>Alimentação — um dia típico</label><textarea name="alimentacao" placeholder="Café, almoço, lanche, jantar..."></textarea>
+      <label>Suplementos</label><input name="suplementos" placeholder="Ex: Whey, creatina 5g/dia — ou 'nenhum'">
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(4)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(6)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 6 AVALIAÇÃO -->
+  <div class="step" data-title="Medidas">
+    <div class="card">
+      <div class="kicker">Passo 6 • Medidas</div>
+      <h2>Suas medidas atuais<small>Se não souber alguma, pode deixar em branco.</small></h2>
+      <div class="grid2">
+        <div><label>Peso (kg)</label><input id="peso" type="number" step="0.1" name="peso" placeholder="82,5" oninput="calcIMC()"></div>
+        <div><label>Altura (m)</label><input id="altura" type="number" step="0.01" name="altura" placeholder="1,78" oninput="calcIMC()"></div>
+      </div>
+      <div class="imc"><div><b id="imcResultado">—</b><br><small style="color:#64748b">IMC</small></div><div id="imcClass" style="font-size:14px">Preencha peso e altura e o IMC aparece aqui.</div></div>
+      <div class="grid3" style="margin-top:14px">
+        <div><label>Cintura (cm)</label><input name="cintura" placeholder="88"></div>
+        <div><label>Quadril (cm)</label><input name="quadril" placeholder="102"></div>
+        <div><label>Peito (cm)</label><input name="peito_cm" placeholder="104"></div>
+        <div><label>Braço (cm)</label><input name="braco_cm" placeholder="36"></div>
+        <div><label>Coxa (cm)</label><input name="coxa_cm" placeholder="58"></div>
+        <div><label>Panturrilha (cm)</label><input name="panturrilha_cm" placeholder="38"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Pressão arterial</label><input name="pressao" placeholder="120/80"></div>
+        <div><label>FC em repouso (bpm)</label><input name="fc_repouso" placeholder="68"></div>
+      </div>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(5)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(7)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 7 EXPERIÊNCIA -->
+  <div class="step" data-title="Experiência">
+    <div class="card">
+      <div class="kicker">Passo 7 • Experiência</div>
+      <h2>Você já treina há quanto tempo?<small>Toque na opção mais próxima da sua realidade.</small></h2>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="experiencia" value="Nunca treinei"><span>🌱 <span>Nunca treinei<small>Começando do zero</small></span></span></label>
+        <label class="opt"><input type="radio" name="experiencia" value="Menos de 6 meses"><span>📅 <span>Menos de 6 meses</span></span></label>
+        <label class="opt"><input type="radio" name="experiencia" value="6 meses a 1 ano"><span>📈 <span>6 meses a 1 ano</span></span></label>
+        <label class="opt"><input type="radio" name="experiencia" value="1 a 3 anos"><span>💪 <span>1 a 3 anos</span></span></label>
+        <label class="opt"><input type="radio" name="experiencia" value="Mais de 3 anos"><span>🏆 <span>Mais de 3 anos</span></span></label>
+      </div>
+      <label>Quando treinou regularmente pela última vez?</label><input name="ultima_vez_treino" placeholder="Ex: até dez/2025 — ou 'estou treinando agora'">
+      <label>Exercícios que domina / tem dificuldade</label><textarea name="dominio" placeholder="Ex: Domino supino e agachamento; tenho dificuldade com barra fixa"></textarea>
+      <label>Já se lesionou treinando?</label><textarea name="lesao_treino" placeholder="Ex: Lesionei o ombro no desenvolvimento em 2023 — ou 'nunca'"></textarea>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(6)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(8)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 8 FREQUÊNCIA -->
+  <div class="step" data-title="Frequência">
+    <div class="card">
+      <div class="kicker">Passo 8 • Frequência ⭐</div>
+      <h2>Quantas vezes por semana você consegue treinar?<small>Seja realista — é isso que define sua divisão de treino.</small></h2>
+      <label>Hoje, quantas vezes por semana você treina?</label>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="freq_atual" value="0x"><span>0x</span></label>
+        <label class="pill"><input type="radio" name="freq_atual" value="1x"><span>1x</span></label>
+        <label class="pill"><input type="radio" name="freq_atual" value="2x"><span>2x</span></label>
+        <label class="pill"><input type="radio" name="freq_atual" value="3x"><span>3x</span></label>
+        <label class="pill"><input type="radio" name="freq_atual" value="4x"><span>4x</span></label>
+        <label class="pill"><input type="radio" name="freq_atual" value="5x"><span>5x</span></label>
+        <label class="pill"><input type="radio" name="freq_atual" value="6x+"><span>6x+</span></label>
+      </div>
+      <label>Quantas vezes PRETENDE treinar?</label>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="freq_pretendida" value="2x"><span>2x</span></label>
+        <label class="pill"><input type="radio" name="freq_pretendida" value="3x"><span>3x</span></label>
+        <label class="pill"><input type="radio" name="freq_pretendida" value="4x"><span>4x</span></label>
+        <label class="pill"><input type="radio" name="freq_pretendida" value="5x"><span>5x</span></label>
+        <label class="pill"><input type="radio" name="freq_pretendida" value="6x"><span>6x</span></label>
+      </div>
+      <label>Quais dias você pode treinar?</label>
+      <div class="pills">
+        <label class="pill"><input type="checkbox" name="dias" value="Segunda"><span>Seg</span></label>
+        <label class="pill"><input type="checkbox" name="dias" value="Terça"><span>Ter</span></label>
+        <label class="pill"><input type="checkbox" name="dias" value="Quarta"><span>Qua</span></label>
+        <label class="pill"><input type="checkbox" name="dias" value="Quinta"><span>Qui</span></label>
+        <label class="pill"><input type="checkbox" name="dias" value="Sexta"><span>Sex</span></label>
+        <label class="pill"><input type="checkbox" name="dias" value="Sábado"><span>Sáb</span></label>
+        <label class="pill"><input type="checkbox" name="dias" value="Domingo"><span>Dom</span></label>
+      </div>
+      <div class="grid2">
+        <div><label>Horário preferido</label><select name="horario"><option>Manhã</option><option>Almoço</option><option>Tarde</option><option>Noite</option><option>Flexível</option></select></div>
+        <div><label>Duração por treino</label><select name="duracao"><option>Até 45 min</option><option>45–60 min</option><option>60–75 min</option><option>75–90 min</option><option>Mais de 90 min</option></select></div>
+        <div><label>Onde treina?</label><select name="local_treino"><option>Academia</option><option>Em casa</option><option>Condomínio</option><option>Ar livre</option></select></div>
+        <div><label>Academia (se houver)</label><input name="academia" placeholder="Nome da academia"></div>
+      </div>
+      <label>Sua divisão atual</label>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="split" value="Full Body"><span>Full Body</span></label>
+        <label class="pill"><input type="radio" name="split" value="ABC"><span>ABC</span></label>
+        <label class="pill"><input type="radio" name="split" value="ABCD"><span>ABCD</span></label>
+        <label class="pill"><input type="radio" name="split" value="Push/Pull/Legs"><span>Push / Pull / Legs</span></label>
+        <label class="pill"><input type="radio" name="split" value="Sup/Inf"><span>Sup. / Inf.</span></label>
+        <label class="pill"><input type="radio" name="split" value="Sem divisão"><span>Sem divisão</span></label>
+      </div>
+      <label>Descreva sua divisão, se quiser</label><input name="split_descricao" placeholder="Ex: Seg Peito+Tríceps, Ter Costas+Bíceps, Qua Pernas...">
+      <label>O que te faz faltar / desistir?</label><input name="motivo_falta" placeholder="Ex: Falta de tempo, cansaço">
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(7)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(9)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 9 INFERIORES -->
+  <div class="step" data-title="Pernas">
+    <div class="card">
+      <div class="kicker">Passo 9 • Último treino — Pernas 🦵</div>
+      <h2>Seu último treino de pernas<small>Preencha o que você <b>realmente fez</b> da última vez. Se não treinou um grupo, marque “não treinei”.</small></h2>
+      <div class="callout"><b>Como preencher:</b> exercício • séries x reps • carga • esforço 1–10. Ex: Agachamento — 4x10 — 80 kg — esforço 8.</div>
+      <div id="muscles-legs"></div>
+      <label>Descreva seu treino de pernas completo (Treino C)</label><textarea name="treino_pernas" placeholder="Ex: Agachamento 4x10 80kg, Leg press 4x12 160kg, Mesa flexora 3x12, Elevação pélvica 4x12, Panturrilha 4x15..."></textarea>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(8)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(10)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 10 SUPERIORES -->
+  <div class="step" data-title="Superiores">
+    <div class="card">
+      <div class="kicker">Passo 10 • Último treino — Superiores 💪</div>
+      <h2>Seu último treino de superiores<small>Peito, costas, ombros e braços — o que você realmente fez da última vez?</small></h2>
+      <div id="muscles-upper"></div>
+      <div class="grid2">
+        <div><label>Treino A — completo</label><textarea name="treino_a" placeholder="Ex: Peito + Ombro + Tríceps: Supino 4x10 60kg, Inclinado 3x12, Desenvolvimento 4x10..."></textarea></div>
+        <div><label>Treino B — completo</label><textarea name="treino_b" placeholder="Ex: Costas + Bíceps: Puxada 4x10, Remada 4x10, Rosca 4x10..."></textarea></div>
+      </div>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(9)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(11)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 11 CORE + RESUMO -->
+  <div class="step" data-title="Core e resumo">
+    <div class="card">
+      <div class="kicker">Passo 11 • Core + resumo</div>
+      <h2>Abdômen, core e o resumo<small>Quase lá — só mais esta tela de treino.</small></h2>
+      <div id="muscles-core"></div>
+      <div class="grid2">
+        <div><label>Grupo que você treina MENOS</label><input name="grupo_menos" placeholder="Ex: Panturrilha e posterior"></div>
+        <div><label>Grupo que você treina MAIS</label><input name="grupo_mais" placeholder="Ex: Peito e bíceps"></div>
+        <div><label>Descanso entre séries</label><select name="descanso"><option>30–60s</option><option>60–90s</option><option>90–120s</option><option>2–3 min</option><option>Não controlo</option></select></div>
+        <div><label>Vai até a falha?</label><select name="falha"><option>Não</option><option>Às vezes</option><option>Só na última série</option><option>Sempre</option></select></div>
+      </div>
+      <label>Como foi sua recuperação do último treino?</label><textarea name="recuperacao" placeholder="Ex: 2 dias de dor nas pernas, dormi bem, sem dor articular"></textarea>
+      <label>Cardio e alongamento</label><textarea name="cardio" placeholder="Ex: Cardio 3x/semana 30 min pós-treino; alongo 10 min"></textarea>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(10)">← Voltar</button><button type="button" class="btn btn-next" onclick="go(12)">Continuar →</button></div>
+    </div>
+  </div>
+
+  <!-- 12 FINAL -->
+  <div class="step" data-title="Final">
+    <div class="card">
+      <div class="kicker">Passo 12 • Final</div>
+      <h2>Últimos detalhes<small>Preferências e consentimento — depois é só enviar.</small></h2>
+      <label>Algum exercício proibido ou que causa dor?</label><textarea name="exercicio_proibido" placeholder="Ex: Agachamento livre dói o joelho — prefiro leg press"></textarea>
+      <label>Meta de carga / performance</label><input name="meta_carga" placeholder="Ex: Agachar 100kg, fazer 10 barras fixas">
+      <label>Mais alguma coisa importante?</label><textarea name="observacoes" placeholder="Ex: Viajo 1x por mês, prefiro treinos curtos e intensos..."></textarea>
+      <label>WhatsApp do profissional (opcional — para o botão de enviar direto)</label><input name="whats_profissional" placeholder="Ex: 16999999999 — só números, com DDD">
+      <label class="check"><input type="checkbox" name="consentimento" value="Sim"> Declaro que as informações são verdadeiras e autorizo o uso delas apenas para prescrição e acompanhamento do meu treino. *</label>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(11)">← Voltar</button><button type="button" class="btn btn-next" onclick="finish()">Revisar e enviar →</button></div>
+    </div>
+  </div>
+
+  <!-- 13 REVISÃO / ENVIO -->
+  <div class="step" data-title="Enviar">
+    <div class="card">
+      <div class="kicker">Pronto! • Revisão e envio</div>
+      <h2>Confira e envie para o profissional</h2>
+      <p class="lead">Revise abaixo. Depois escolha <b>como o profissional vai visualizar</b> — o link é o jeito mais completo.</p>
+      <div id="review"></div>
+
+      <div class="callout green" style="margin-top:16px"><b>📤 Como o profissional vai ver:</b><br>
+      <b>1. Link (recomendado):</b> gera um link com todas as suas respostas. Quem abrir o link vê a anamnese completa, pronta para imprimir.<br>
+      <b>2. WhatsApp:</b> envia um resumo direto no WhatsApp do profissional.<br>
+      <b>3. Arquivo:</b> baixa um arquivo .JSON com tudo, para guardar ou mandar por e-mail.<br>
+      <span style="font-size:12px;color:#64748b">O site é só uma página (GitHub Pages), sem banco de dados e sem custo — por isso o envio é por link / WhatsApp / arquivo, e não fica salvo num servidor.</span></div>
+
+      <div style="display:grid;gap:10px;margin-top:16px">
+        <button type="button" class="btn btn-dark" onclick="makeLink()">🔗 Gerar link com minhas respostas</button>
+        <div id="linkArea" class="hidden">
+          <div class="linkbox" id="shareLink"></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="button" class="btn btn-ghost" style="flex:1" onclick="copyLink()">Copiar link</button>
+            <button type="button" class="btn btn-ghost" style="flex:1" onclick="openLink()">Abrir como o profissional vai ver</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-green" onclick="sendWhats()">💬 Enviar resumo no WhatsApp</button>
+        <button type="button" class="btn btn-ghost" onclick="downloadJSON()">⬇️ Baixar arquivo com as respostas (.JSON)</button>
+        <button type="button" class="btn btn-ghost" onclick="saveToPanel()">💾 Salvar neste aparelho (painel do profissional)</button>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">🖨️ Imprimir / salvar em PDF</button>
+      </div>
+      <div id="savedMsg" style="margin-top:12px;font-weight:700;color:var(--green)"></div>
+      <div class="nav"><button type="button" class="btn btn-back" onclick="go(12)">← Voltar e corrigir</button><button type="button" class="btn btn-next" onclick="go(0)">↺ Nova anamnese</button></div>
+    </div>
+  </div>
+
+  </form>
+
+  <!-- VIEWER -->
+  <div id="viewer" class="hidden">
+    <div class="card">
+      <div class="kicker">Visualização • Anamnese recebida</div>
+      <h2 id="viewerTitle">Anamnese de Musculação</h2>
+      <p class="lead">Esta é a anamnese preenchida — aberta pelo link compartilhado. Modo somente leitura.</p>
+      <div id="viewerBody"></div>
+      <div class="nav"><button class="btn btn-dark" onclick="window.print()">🖨️ Imprimir / PDF</button><button class="btn btn-ghost" onclick="location.hash='';location.reload()">✏️ Preencher uma nova</button></div>
+    </div>
+  </div>
+
+  <p class="footer">Anamnese de Musculação • Formulário passo a passo • Sem conta, sem custo • Os dados ficam no seu aparelho até você compartilhar o link</p>
+</div>
+
+<script>
+const MUSCLES_LEGS=[
+ {k:'quadriceps',t:'Quadríceps',s:'Frente da coxa'},
+ {k:'posterior',t:'Posteriores de coxa',s:'Atrás da coxa'},
+ {k:'gluteos',t:'Glúteos',s:''},
+ {k:'adutores',t:'Adutores / Abdutores',s:''},
+ {k:'panturrilha',t:'Panturrilha',s:''}];
+const MUSCLES_UPPER=[
+ {k:'peito',t:'Peito',s:''},
+ {k:'costas',t:'Costas — Dorsal',s:'Puxada, remada'},
+ {k:'trapezio',t:'Trapézio / Lombar',s:''},
+ {k:'ombros',t:'Ombros — Deltóides',s:''},
+ {k:'biceps',t:'Bíceps',s:''},
+ {k:'triceps',t:'Tríceps',s:''},
+ {k:'antebraco',t:'Antebraço / Pegada',s:''}];
+const MUSCLES_CORE=[
+ {k:'abdomen',t:'Abdômen — Reto / Oblíquos',s:''},
+ {k:'core',t:'Core / Lombar',s:'Prancha, hiperextensão'}];
+function muscleCard(m){
+ return `<div class="muscle"><div class="muscle head"><h3>${m.t}<small>${m.s||'&nbsp;'}</small></h3><span class="tag">Último treino</span></div>
+ <div class="mini">
+  <div><label>Exercício(s)</label><input name="ut_${m.k}_ex" placeholder="Ex: Agachamento, leg press"></div>
+  <div><label>Séries x Reps</label><input name="ut_${m.k}_sr" placeholder="4x10"></div>
+  <div><label>Carga</label><input name="ut_${m.k}_carga" placeholder="80 kg"></div>
+  <div><label>Data</label><input type="date" name="ut_${m.k}_data"></div>
+ </div>
+ <label class="check" style="margin-top:10px"><input type="checkbox" name="ut_${m.k}_nao" value="Não treinei recentemente"> Não treinei este grupo recentemente</label>
+ <div style="margin-top:10px"><label style="margin:0 0 4px">Esforço (PSE 1–10)</label><div class="range-row"><input type="range" name="ut_${m.k}_pse" min="1" max="10" value="7" oninput="this.nextElementSibling.textContent=this.value"><span class="pse-val">7</span></div></div>
+ </div>`;
+}
+document.getElementById('muscles-legs').innerHTML=MUSCLES_LEGS.map(muscleCard).join('');
+document.getElementById('muscles-upper').innerHTML=MUSCLES_UPPER.map(muscleCard).join('');
+document.getElementById('muscles-core').innerHTML=MUSCLES_CORE.map(muscleCard).join('');
+
+const steps=[...document.querySelectorAll('.step')];
+let current=0, maxVisited=0;
+const dotsEl=document.getElementById('dots');
+dotsEl.innerHTML=steps.map((s,i)=>`<button type="button" onclick="go(${i})" title="${s.dataset.title}">${i+1}</button>`).join('');
+function go(n){
+ if(n<0||n>=steps.length) return;
+ if(n>maxVisited+1 && n>current+1) n=maxVisited+1;
+ current=n; maxVisited=Math.max(maxVisited,n);
+ steps.forEach((s,i)=>s.classList.toggle('active',i===n));
+ [...dotsEl.children].forEach((b,i)=>{b.className=i===n?'now':(i<=maxVisited?'done':'')});
+ const total=steps.length-1;
+ const pct=Math.round(n/total*100);
+ document.getElementById('barFill').style.width=pct+'%';
+ document.getElementById('pctLabel').textContent=pct+'% completo';
+ document.getElementById('stepLabel').textContent=n===0?'Começo':`Passo ${n} de ${total} • ${steps[n].dataset.title}`;
+ document.getElementById('progressBar').style.display=(document.getElementById('viewer').classList.contains('hidden'))?'':'none';
+ window.scrollTo({top:0,behavior:'smooth'});
+ saveDraft();
+}
+function calcIMC(){
+ const p=parseFloat((document.getElementById('peso').value||'').replace(',','.'));
+ const a=parseFloat((document.getElementById('altura').value||'').replace(',','.'));
+ const out=document.getElementById('imcResultado'), cls=document.getElementById('imcClass');
+ if(p>0&&a>0){const imc=p/(a*a); out.textContent=imc.toFixed(1);
+  let c=imc<18.5?'Abaixo do peso':imc<25?'Peso normal ✅':imc<30?'Sobrepeso':imc<35?'Obesidade grau I':imc<40?'Obesidade grau II':'Obesidade grau III';
+  cls.textContent=c+' • IMC = peso ÷ altura²';}
+ else{out.textContent='—';cls.textContent='Preencha peso e altura e o IMC aparece aqui.';}
+}
+function collect(){
+ const d={}; const f=document.getElementById('form');
+ const fd=new FormData(f);
+ for(const [k,v] of fd.entries()){
+   if(d[k]){ d[k]=Array.isArray(d[k])?[...d[k],v]:[d[k],v]; } else d[k]=v;
+ }
+ // checkboxes não marcados de PSE etc já estão no FormData; ranges incluídos
+ d._imc=document.getElementById('imcResultado').textContent;
+ d._enviado_em=new Date().toISOString();
+ return d;
+}
+function saveDraft(){
+ try{localStorage.setItem('anamneseDraftV2',JSON.stringify(collect()));}catch(e){}
+}
+function restoreDraft(){
+ try{const s=JSON.parse(localStorage.getItem('anamneseDraftV2')||'null'); if(!s) return;
+  document.querySelectorAll('#form [name]').forEach(el=>{
+   const v=s[el.name]; if(v===undefined) return;
+   if(el.type==='checkbox'||el.type==='radio'){ el.checked=Array.isArray(v)?v.includes(el.value):v===el.value||v===true; }
+   else el.value=v;
+   if(el.type==='range'){ const b=el.nextElementSibling; if(b) b.textContent=el.value; }
+  }); calcIMC();
+ }catch(e){}
+}
+document.getElementById('form').addEventListener('input',()=>{saveDraft();});
+document.getElementById('dataAvaliacao').valueAsDate=new Date();
+
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function field(d,k,label){const v=d[k]; if(!v||(Array.isArray(v)&&!v.length)) return ''; return `<p><b>${label}:</b> ${esc(Array.isArray(v)?v.join(', '):v)}</p>`;}
+function muscleLine(d,k,label){
+ const ex=d['ut_'+k+'_ex'], sr=d['ut_'+k+'_sr'], cg=d['ut_'+k+'_carga'], dt=d['ut_'+k+'_data'], pse=d['ut_'+k+'_pse'], nao=d['ut_'+k+'_nao'];
+ if(nao) return `<p><b>${label}:</b> Não treinou recentemente</p>`;
+ if(!ex&&!sr&&!cg) return `<p><b>${label}:</b> <span class="empty">— não informado —</span></p>`;
+ return `<p><b>${label}:</b> ${esc(ex||'—')} • ${esc(sr||'—')} • ${esc(cg||'—')} • PSE ${esc(pse||'—')} • ${esc(dt||'—')}</p>`;
+}
+function renderReview(d){
+ const all=[...MUSCLES_LEGS,...MUSCLES_UPPER,...MUSCLES_CORE];
+ document.getElementById('review').innerHTML=`
+ <div class="summary"><h4>Você</h4>${field(d,'nome','Nome')}${field(d,'idade','Idade')}${field(d,'telefone','WhatsApp')}${field(d,'email','E-mail')}</div>
+ <div class="summary"><h4>Objetivo</h4>${field(d,'objetivo','Objetivos')}${field(d,'objetivo_principal','Principal')}${field(d,'prazo','Prazo')}</div>
+ <div class="summary"><h4>Saúde</h4>${field(d,'parq','PAR-Q (SIM)')}${field(d,'doenca','Doenças')}${field(d,'medicamentos','Medicamentos')}${field(d,'lesoes','Lesões / cirurgias')}${field(d,'dor_atual','Dor hoje')}${field(d,'dor_local','Local da dor')}${field(d,'liberacao_medica','Liberação médica')}</div>
+ <div class="summary"><h4>Rotina e medidas</h4>${field(d,'sono_horas','Sono')}${field(d,'peso','Peso')}${field(d,'altura','Altura')}<p><b>IMC:</b> ${esc(d._imc||'—')}</p>${field(d,'experiencia','Experiência')}</div>
+ <div class="summary"><h4>Frequência</h4>${field(d,'freq_atual','Treina hoje')}${field(d,'freq_pretendida','Pretende')}${field(d,'dias','Dias')}${field(d,'horario','Horário')}${field(d,'duracao','Duração')}${field(d,'split','Divisão')}</div>
+ <div class="summary"><h4>Último treino — todos os grupos</h4>${all.map(m=>muscleLine(d,m.k,m.t)).join('')}</div>
+ <div class="summary"><h4>Treinos completos</h4>${field(d,'treino_a','Treino A')}${field(d,'treino_b','Treino B')}${field(d,'treino_pernas','Treino pernas')}${field(d,'grupo_menos','Treina menos')}${field(d,'grupo_mais','Treina mais')}${field(d,'recuperacao','Recuperação')}</div>`;
+}
+function finish(){
+ const d=collect();
+ if(!d.nome){alert('Falta o nome na Passo 1 — volte e preencha para identificar a anamnese.'); go(1); return;}
+ renderReview(d); saveDraft(); go(13);
+}
+function encodeData(d){
+ const json=JSON.stringify(d);
+ const b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return b64;
+}
+function decodeData(b64){
+ const s=b64.replace(/-/g,'+').replace(/_/g,'/');
+ return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+let lastLink='';
+function makeLink(){
+ const d=collect();
+ const base=location.href.split('#')[0];
+ lastLink=base+'#a='+encodeData(d);
+ document.getElementById('shareLink').textContent=lastLink;
+ document.getElementById('linkArea').classList.remove('hidden');
+ document.getElementById('savedMsg').textContent='Link gerado! Copie e mande para o profissional.';
+}
+function copyLink(){ if(!lastLink) makeLink(); navigator.clipboard?.writeText(lastLink).then(()=>{document.getElementById('savedMsg').textContent='Link copiado! ✅ Cole no WhatsApp ou e-mail do profissional.';}).catch(()=>{prompt('Copie o link:',lastLink);}); }
+function openLink(){ if(!lastLink) makeLink(); window.open(lastLink,'_blank'); }
+function summaryText(d){
+ const all=[...MUSCLES_LEGS,...MUSCLES_UPPER,...MUSCLES_CORE].map(m=>{
+   const ex=d['ut_'+m.k+'_ex']; return ex?`${m.t}: ${ex} ${d['ut_'+m.k+'_sr']||''} ${d['ut_'+m.k+'_carga']||''}`:null;}).filter(Boolean).join('\n');
+ return `ANAMNESE DE MUSCULAÇÃO — ${d.nome||''}\nObjetivo: ${Array.isArray(d.objetivo)?d.objetivo.join(', '):(d.objetivo||'—')} — ${d.objetivo_principal||''}\nFrequência: hoje ${d.freq_atual||'—'} • pretende ${d.freq_pretendida||'—'} • dias: ${Array.isArray(d.dias)?d.dias.join(', '):(d.dias||'—')}\nPeso: ${d.peso||'—'} kg • Altura: ${d.altura||'—'} m • IMC: ${d._imc||'—'}\nDor: ${d.dor_atual||'Não'} ${d.dor_local||''} • Doenças: ${Array.isArray(d.doenca)?d.doenca.join(', '):(d.doenca||'nenhuma informada')}\n\nÚLTIMO TREINO:\n${all||'—'}\n\nVer completa no link: ${lastLink||'(gere o link na página)'}`;
+}
+function sendWhats(){
+ const d=collect(); if(!lastLink) makeLink();
+ const num=(d.whats_profissional||'').replace(/\D/g,'');
+ const text=encodeURIComponent(summaryText(d));
+ const url=num?`https://wa.me/${num}?text=${text}`:`https://wa.me/?text=${text}`;
+ window.open(url,'_blank');
+}
+function downloadJSON(){
+ const d=collect();
+ const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+ a.download=`anamnese-${(d.nome||'aluno').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.json`; a.click();
+ document.getElementById('savedMsg').textContent='Arquivo baixado! ✅';
+}
+function saveToPanel(){
+ const d=collect();
+ try{
+  const list=JSON.parse(localStorage.getItem('anamnesesSalvas')||'[]');
+  list.unshift(d); localStorage.setItem('anamnesesSalvas',JSON.stringify(list));
+  document.getElementById('savedMsg').textContent=`Salvo neste aparelho! ✅ Agora são ${list.length} anamnese(s) no painel.`;
+ }catch(e){alert('Não foi possível salvar neste navegador.');}
+}
+function showPanel(){
+ const list=JSON.parse(localStorage.getItem('anamnesesSalvas')||'[]');
+ const el=document.getElementById('panelList');
+ if(!list.length){el.innerHTML='<p class="empty">Nenhuma anamnese salva neste aparelho ainda. Preencha e, no final, toque em “Salvar neste aparelho”.</p>'; return;}
+ el.innerHTML='<h3 style="margin:14px 0 8px">📋 Painel — salvas neste aparelho</h3>'+list.map((d,i)=>{
+   const link=location.href.split('#')[0]+'#a='+encodeData(d);
+   return `<div class="summary"><b>${esc(d.nome||'Sem nome')}</b> — ${esc(d.data_avaliacao||'')} • ${esc(d.freq_pretendida||'')} • ${esc(d.objetivo_principal||'')}<br><a href="${link}" target="_blank">Abrir visualização</a> &nbsp;•&nbsp; <a href="#" onclick="delSaved(${i});return false">Excluir</a></div>`;
+ }).join('');
+}
+function delSaved(i){const l=JSON.parse(localStorage.getItem('anamnesesSalvas')||'[]'); l.splice(i,1); localStorage.setItem('anamnesesSalvas',JSON.stringify(l)); showPanel();}
+// Viewer mode: #a=...
+(function(){
+ try{
+  const h=location.hash;
+  if(h.startsWith('#a=')){
+   const d=decodeData(h.slice(3));
+   document.getElementById('form').style.display='none';
+   document.getElementById('progressBar').style.display='none';
+   document.querySelector('.top').style.display='none';
+   const v=document.getElementById('viewer'); v.classList.remove('hidden');
+   document.getElementById('viewerTitle').textContent='Anamnese — '+(d.nome||'Aluno');
+   // reuse review renderer into viewer
+   renderReview(d);
+   document.getElementById('viewerBody').innerHTML=document.getElementById('review').innerHTML;
+   document.title='Anamnese — '+(d.nome||'');
+  } else { restoreDraft(); go(0); }
+ }catch(e){ restoreDraft(); go(0); }
+})();
+</script>
+</body>
+</html>
